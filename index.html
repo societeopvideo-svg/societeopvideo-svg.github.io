@@ -339,12 +339,12 @@ footer{padding:28px max(5vw,16px);font-size:13px;color:var(--mute);display:flex;
     const fin=()=>{f.reset();try{sessionStorage.removeItem(K)}catch(_){};sync()};
     const surSite=/^https?:$/.test(location.protocol)&&!/claude|localhost|127\.0\.0\.1/.test(location.hostname);
     if(surSite){ // vrai site : envoi direct par devis.php, sans ouvrir la messagerie du client
-      m.textContent='Envoi en cours…';f.querySelector('button[type=submit]').disabled=true;
+      m.textContent='Envoi en cours… (cela peut prendre jusqu\'à 30 secondes)';f.querySelector('button[type=submit]').disabled=true;
       const test=/github\.io$/.test(location.hostname),fd=new FormData(f);
       if(test){ // page de test : envoi direct par FormSubmit (en attendant devis.php sur le vrai site)
         if(fd.get('site_web')){fin();m.textContent='Merci !';return}
         fd.delete('site_web');fd.delete('rgpd');fd.append('_subject','Demande de devis (test) – '+f.nom.value.trim()+(f.societe.value.trim()?' ('+f.societe.value.trim()+')':''));fd.append('_template','table');fd.append('_captcha','false')}
-      fetch(test?'https://formsubmit.co/ajax/dualvisionprod@gmail.com':'devis.php',{method:'POST',headers:{Accept:'application/json'},body:fd}).then(r=>r.json()).then(j=>{if(!(j.ok||String(j.success)==='true'))throw 0;fin();m.textContent='Merci ! Votre demande nous est bien parvenue. Nous revenons vers vous très vite.'})
+      fetch(test?'https://formsubmit.co/ajax/dualvisionprod@gmail.com':'devis.php',{method:'POST',headers:{Accept:'application/json'},body:fd}).then(r=>r.json()).then(j=>{if(/activ/i.test(j.message||'')){m.textContent='Formulaire pas encore activé : cliquez sur « Activate Form » dans le mail de FormSubmit reçu sur la boîte Gmail DVP, puis renvoyez.';return}if(!(j.ok||String(j.success)==='true'))throw 0;fin();m.textContent='Merci ! Votre demande nous est bien parvenue. Nous revenons vers vous très vite.'})
         .catch(()=>{m.textContent='L\'envoi a échoué. Écrivez-nous à dualvisionprod@gmail.com.'}).finally(()=>f.querySelector('button[type=submit]').disabled=false);
       return}
     // maquette : la messagerie du visiteur s'ouvre avec la demande prête : la messagerie du visiteur s'ouvre avec la demande prête, adressée à la Gmail DVP
