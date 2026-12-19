@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Test formulaire de devis – Dual Vision Prod</title>
+<meta name="claude:search" content="Maquette du site vitrine de Dual Vision Prod, vidéastes et photographes à Albi. On fait défiler un site sombre et doré : accueil vidéo plein écran, prestations vidéo, prestations photo, portfolio de réalisations qu'on lance au clic, et contact. Ressemble à un site de société de production audiovisuelle, style one-page avec animations au défilement.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;800;900&family=Playfair+Display:ital@0;1&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#070707;--bg2:#111;--line:#2a2a2a;--ink:#F2F0EA;--mute:#A9A49A;--or:#D4AF37;--or2:#F1D97A;--or3:#8B6914;
+--gold:linear-gradient(100deg,#8B6914 0%,#D4AF37 22%,#F1D97A 45%,#D4AF37 65%,#8B6914 100%)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+section.band,section.carou,.contact{background-image:linear-gradient(180deg,#ffffff08 0,#ffffff00 140px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;font-weight:900;line-height:1.05;margin:0}
+h2{font-size:clamp(34px,6vw,76px)}
+h3{font-size:clamp(20px,2.2vw,26px);font-weight:800}
+.or{background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.serif{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:400}
+.band{padding-block:clamp(56px,9vw,140px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:60ch}
+
+/* barre de navigation */
+nav{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;gap:24px;padding:12px max(5vw,16px);background:#050505e6;backdrop-filter:blur(10px);border-bottom:1px solid #ffffff10}
+nav img{height:34px;width:auto}
+.logo-plate{background:linear-gradient(90deg,#000 0%,#121212 22%,#6a6a6a 58%,#a3a3a3 100%);border-radius:10px;padding:5px 10px;display:inline-flex;box-shadow:0 0 0 1px #ffffff14}
+nav .links{display:flex;gap:22px;margin-left:auto;font-size:14px;overflow-x:auto}
+nav .links a{text-decoration:none;color:var(--mute);white-space:nowrap;padding:10px 0}
+nav .links a:hover,nav .links a:focus-visible{color:var(--or2)}
+nav .cta{border:1px solid var(--or);color:var(--or2);padding:9px 16px;border-radius:99px;text-decoration:none;font-size:14px;white-space:nowrap}
+@media(max-width:760px){nav .links{display:none}nav .cta{margin-left:auto}}
+
+/* accueil : deux bandes d'images inclinées, texte à droite */
+.hero{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding-top:62px;position:relative;overflow:hidden;background:radial-gradient(120% 80% at 18% 0%,#1d1d1d 0%,#0a0a0a 45%,transparent 75%),linear-gradient(160deg,#121212 0%,#060606 50%,#000 100%)}
+.collage{position:relative;min-height:560px}
+.band-img{position:absolute;top:7%;height:86%;width:25%;box-shadow:18px 26px 50px #8a8a8a2e,6px 8px 18px #9a9a9a26,0 0 0 1px #ffffff14;border-radius:999px;overflow:hidden;transform:skewX(-18deg) translateY(var(--y,0));opacity:0;animation:drop 1.4s cubic-bezier(.2,.75,.2,1) forwards}
+.band-img>*{position:absolute;top:0;left:50%;translate:-50% 0;max-width:none;width:var(--mw,240%);height:100%;object-fit:cover;transform:skewX(18deg)}
+.band-img.b1{left:8%;animation-delay:.05s}
+.band-img.b2{left:38%;top:12%;animation-name:up;animation-delay:.25s}
+.band-img.b3{left:68%;animation-delay:.35s}
+.hero::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(60% 70% at 78% 45%,#D4AF370d,transparent 70%)}
+/* motifs dorés en 3D, très discrets, un par partie */
+.band,.carou{position:relative;overflow:clip}
+.band>.wrap,.carou>.wrap,.carou>.track,.carou>.cbar{position:relative;z-index:1}
+.deco3d{position:absolute;z-index:0;pointer-events:none;aspect-ratio:1;perspective:1100px;opacity:.13}
+.deco3d .rot{position:absolute;inset:0;transform-style:preserve-3d;animation:sway 22s ease-in-out infinite alternate}
+.deco3d svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+@keyframes sway{from{transform:rotateX(16deg) rotateY(-38deg) rotateZ(-4deg)}to{transform:rotateX(-10deg) rotateY(38deg) rotateZ(4deg)}}
+.deco3d.spin .rot{animation:tumble 70s linear infinite}
+@keyframes tumble{from{transform:rotateX(14deg) rotateY(0)}to{transform:rotateX(14deg) rotateY(360deg)}}
+@media(max-width:760px){.deco3d{opacity:.09}}
+.deco3d svg *{transform-box:view-box}
+.deco-bobine .turn{transform-origin:200px 200px;animation:turn 15.7s linear infinite}
+@keyframes turn{to{transform:rotate(-360deg)}}
+.deco-clap .hw{font-family:"Bradley Hand","Snell Roundhand","Segoe Script","Comic Sans MS",cursive;stroke-width:1;fill:#F1D97A;fill-opacity:0;stroke-dasharray:420;stroke-dashoffset:420;animation:write 6.4s ease-in-out infinite}
+@keyframes write{0%{stroke-dashoffset:420;fill-opacity:0}35%{stroke-dashoffset:0;fill-opacity:0}45%,85%{stroke-dashoffset:0;fill-opacity:.55}100%{stroke-dashoffset:0;fill-opacity:0;opacity:0}}
+.deco-clap .clapper{transform-origin:70px 165px;animation:clap 3.2s cubic-bezier(.6,0,.4,1) infinite}
+@keyframes clap{0%,40%{transform:rotate(-24deg)}55%{transform:rotate(0)}58%{transform:rotate(-2deg)}62%,80%{transform:rotate(0)}100%{transform:rotate(-24deg)}}
+.deco-reflex{opacity:.19;transition:opacity .15s}
+/* appareil en bas, objectif vers le haut, comme s'il prenait les photos du carrousel */
+.deco-reflex svg{transform:rotate(-45deg)}
+.deco-reflex.flash{opacity:.5}
+.deco-reflex .ridges{animation:ridges 2.6s ease-in-out infinite alternate}
+@keyframes ridges{from{transform:translateY(0)}to{transform:translateY(18px)}}
+.deco-trepied .pan{transform-origin:200px 207px;animation:pan 7s ease-in-out infinite alternate}
+@keyframes pan{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
+.deco-trepied .ledbeam{animation:ledb 2.2s linear infinite}
+@keyframes ledb{0%{opacity:.55}8%{opacity:1}11%{opacity:.6}19%{opacity:.95}33%{opacity:.7}41%{opacity:1}57%{opacity:.5}62%{opacity:.9}78%{opacity:.65}86%{opacity:1}100%{opacity:.7}}
+.deco-trepied .ledbeam.r{animation-duration:2.7s;animation-delay:-1s}
+.deco-trepied .rot,.deco-camera2 .rot{animation:none!important}
+.deco-trepied svg,.deco-camera2 svg{overflow:visible}
+.deco-camera2 .pan{animation-delay:-3s}
+.deco-perche svg{overflow:visible;transform:scaleX(-1)}
+.deco-perche .boom{transform-origin:20px -300px;animation:boom 6s ease-in-out infinite alternate}
+@keyframes boom{from{transform:rotate(-2deg)}to{transform:rotate(2.5deg)}}
+.deco-camera2 svg{transform:scaleX(-1)}
+.deco-camera2 .rec{animation:rec 1.2s steps(2) infinite}
+.deco-trepied .rec{animation:rec 1.2s steps(2) infinite}
+@keyframes rec{50%{opacity:0}}
+.deco-reflex .hand{transform-origin:282px 380px;animation:hand 2.6s ease-in-out infinite alternate}
+@keyframes hand{from{transform:translateY(-3px) rotate(-2deg)}to{transform:translateY(4px) rotate(2deg)}}
+/* projecteur à droite de la page : retourné pour que le faisceau éclaire vers le centre */
+.deco-pellicule svg{transform:scaleX(-1)}
+.deco-pellicule .adv{animation:adv .9s linear infinite}
+@keyframes adv{to{transform:translateY(40px)}}
+.deco-pellicule .gate,.deco-pellicule .lamp{animation:flick 1.9s steps(1) infinite}
+.deco-pellicule .beam{animation:flick 2.3s steps(1) infinite}
+.deco-pellicule .beam.b2{animation-duration:1.7s;animation-delay:-.6s}
+@keyframes flick{0%{opacity:.55}12%{opacity:.9}20%{opacity:.4}35%{opacity:.8}50%{opacity:.6}63%{opacity:1}78%{opacity:.5}90%{opacity:.85}}
+.deco-pellicule .spark{transform-box:fill-box;transform-origin:center;opacity:0;animation:spark 2.6s ease-in-out infinite}
+@keyframes spark{0%,100%{opacity:0;transform:scale(.3)}45%{opacity:1;transform:scale(1)}60%{opacity:.2}}
+.persienne{position:absolute;inset:0;z-index:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-evenly;opacity:.14}
+.persienne i{display:block;height:18px;border-top:1px solid;border-bottom:1px solid;border-image:linear-gradient(90deg,#8B6914,#F1D97A 40%,#D4AF37 65%,#C46A2B) 1;transform:perspective(700px) rotateX(55deg);animation:slat 9s ease-in-out infinite alternate}
+.persienne i:nth-child(odd){animation-delay:-1.5s}
+@keyframes slat{from{transform:perspective(700px) rotateX(70deg)}to{transform:perspective(700px) rotateX(20deg)}}
+.hero .collage,.hero .txt{position:relative;z-index:1}
+@keyframes drop{from{opacity:0;translate:0 -115%}30%{opacity:1}to{opacity:1;translate:0 0}}
+@keyframes up{from{opacity:0;translate:0 115%}30%{opacity:1}to{opacity:1;translate:0 0}}
+@keyframes fade{to{opacity:.9}}
+@keyframes show{to{opacity:1}}
+.hero .txt{display:flex;flex-direction:column;justify-content:center;padding:48px max(5vw,16px) 48px clamp(24px,4vw,64px)}
+.hero h1{font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(44px,5.6vw,84px);line-height:1.04}
+.hero h1 em{font-style:italic}
+.hero-logo{align-self:flex-start;padding:10px 22px;border-radius:16px;margin-bottom:26px;opacity:0;animation:show 1s .2s forwards}
+.hero-logo img{height:clamp(70px,8vw,112px);width:auto}
+.hero .kicker{font-size:14px;color:var(--mute);margin:0 0 18px}
+.hero .kicker b{color:var(--or2);font-weight:500}
+.hero .sub{color:var(--mute);font-size:clamp(16px,1.4vw,19px);margin:22px 0 0;max-width:44ch}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{padding:14px 24px;border-radius:99px;text-decoration:none;font-weight:500;font-size:15px}
+.btn.full{background:var(--or);color:#1A1A1A}
+.btn.line{border:1px solid #ffffff40}
+.btn:hover{filter:brightness(1.1)}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.collage{min-height:52vh;overflow:hidden}.hero .txt{padding-top:8px}}
+@media(prefers-reduced-motion:reduce){.band-img,.hero-logo{animation:none;opacity:1}.deco3d .rot,.deco3d svg *,.persienne i{animation:none!important}.deco3d .rot{transform:rotateX(12deg) rotateY(-24deg)}}
+
+/* chiffres / promesse */
+.promise{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px;align-items:end}
+.promise h2 span{display:block}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 32px}
+.facts b{display:block;font:900 clamp(40px,5vw,64px)/1 Montserrat,sans-serif}
+.facts small{color:var(--mute);font-size:14px}
+@media(max-width:820px){.promise{grid-template-columns:1fr}}
+
+
+/* formulaire de devis */
+.devis .dform{margin-top:34px;display:grid;gap:22px}
+.dform fieldset{border:1px solid var(--line);border-radius:18px;padding:22px clamp(16px,3vw,30px) 26px;margin:0;background:linear-gradient(180deg,#ffffff06,#ffffff02);box-shadow:0 18px 40px #6a6a6a14}
+.dform legend{padding:0 10px;font-weight:600;font-size:18px;color:var(--ink)}
+.dform legend b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;margin-right:8px;background:var(--gold);color:#111;font-size:14px}
+.dform .grid{align-items:end;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px 18px}
+.dform .f{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--mute);margin-top:12px}
+.dform .f.wide{grid-column:1/-1}
+.dform input[type=text],.dform input[type=email],.dform input[type=tel],.dform textarea{font:inherit;font-size:15px;color:var(--ink);background:#0b0b0b;border:1px solid #2e2e2e;border-radius:12px;padding:11px 14px;outline:none;transition:border-color .2s}
+.dform input:focus,.dform textarea:focus{border-color:var(--or)}
+.dform .q{margin-top:16px}.dform .ql{margin:0 0 8px;font-size:14px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{cursor:pointer}.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;padding:8px 14px;border:1px solid #333;border-radius:999px;font-size:14px;color:var(--ink);transition:.2s}
+.chips label:hover span{border-color:var(--or3)}
+.chips input:checked+span{background:var(--gold);color:#111;border-color:transparent;font-weight:500}
+.chips input:focus-visible+span{outline:2px solid var(--or2);outline-offset:2px}
+.dform .ok{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-size:14px;color:var(--mute)}
+.dform .ok input{margin-top:4px;accent-color:#D4AF37}.dform .ok a{color:var(--or2)}
+.dform .send{display:flex;flex-wrap:wrap;align-items:center;gap:18px}.dform .msg{margin:0;font-size:14px;color:var(--or2)}
+.dform .hide{display:none}
+.dform.closed{display:none}
+.dtoggle{margin-top:28px}
+.dtoggle[aria-expanded=true]{background:transparent;color:var(--or2);box-shadow:inset 0 0 0 1px var(--or)}
+/* genèse : frise qui se dessine au défilement */
+.story{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px)}
+.story .intro{position:sticky;top:100px;align-self:start}
+.timeline{position:relative;padding-left:34px;display:grid;gap:34px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:#333}
+.timeline .fill{position:absolute;left:8px;top:6px;width:2px;height:var(--p,0%);background:var(--gold);transition:height .2s linear}
+.chap{position:relative;opacity:0;translate:0 30px;transition:opacity .7s,translate .7s cubic-bezier(.2,.7,.2,1)}
+.chap.in{opacity:1;translate:0 0}
+.chap::before{content:"";position:absolute;left:-32px;top:6px;width:14px;height:14px;border-radius:50%;background:#070707;border:2px solid var(--or)}
+.chap h3{margin-bottom:8px}
+.chap p{color:var(--mute);margin:0;max-width:52ch}
+.chap .when{font-size:13px;color:var(--or2);margin-bottom:4px}
+@media(max-width:820px){.story{grid-template-columns:1fr}.story .intro{position:relative;top:0}}
+@media(prefers-reduced-motion:reduce){.chap{opacity:1;translate:none;transition:none}}
+
+/* prestations : image fixe, texte qui défile */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.split .media{position:sticky;top:90px;align-self:start;border-radius:18px;overflow:hidden;aspect-ratio:4/5}
+.split .media img,.split .media video{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.items{display:grid;gap:14px;margin-top:32px}
+.item{border-top:1px solid var(--line);padding:22px 0 8px}
+.item p{color:var(--mute);margin:8px 0 0}
+.item .tag{font-size:13px;color:var(--or2)}
+@media(max-width:820px){.split{grid-template-columns:1fr}.split .media{position:relative;top:0;aspect-ratio:16/10}}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:40px}
+.step{background:var(--bg2);border-radius:14px;padding:18px}
+.step b{display:block;font:800 15px Montserrat,sans-serif;color:var(--or2)}
+.step span{font-size:14px;color:var(--mute)}
+@media(max-width:820px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* photo : galerie qui glisse horizontalement */
+.carou{position:relative;padding:90px 0 230px}
+.carou .wrap{width:100%;padding:0 max(5vw,16px)}
+.track{display:flex;align-items:center;gap:18px;padding:34px max(5vw,16px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.track.drag{scroll-snap-type:none;cursor:grabbing}
+.track figure{scroll-snap-align:center}
+.cbar{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:6px}
+.cbtn{width:44px;height:44px;border-radius:50%;border:1px solid #D4AF3780;background:#000a;color:#F1D97A;font-size:24px;line-height:1;cursor:pointer;transition:background .2s}
+.cbtn:hover{background:#D4AF3726}
+.dots{display:flex;gap:10px;align-items:center}
+.dots button{width:10px;height:10px;padding:0;border-radius:99px;border:0;background:#ffffff40;cursor:pointer;transition:width .35s,background .35s}
+.dots button:hover{background:#ffffff80}
+.dots button.on{width:30px;background:var(--or)}
+.track figure{margin:0;flex:none;width:min(46vw,560px);aspect-ratio:3/2;border-radius:16px;overflow:hidden;position:relative}
+.track figure:nth-child(odd){aspect-ratio:4/5;width:min(30vw,380px)}
+.track img{width:100%;height:100%;object-fit:cover}
+.track figure{transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s;cursor:zoom-in}
+.track figure img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.track figure:hover{transform:scale(1.06);z-index:2;box-shadow:0 24px 60px #7a7a7a40}
+.track figure:hover img{transform:scale(1.08)}
+/* protection simple contre la copie des images */
+img,video{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.track figure::after{content:"";position:absolute;inset:0}
+.zoom{position:fixed;inset:0;z-index:60;background:#000e;display:none;place-items:center;padding:20px;cursor:zoom-out}
+.zoom.on{display:grid}
+.zoom div{position:relative;width:min(1400px,100%);height:min(88vh,100%);background:center/contain no-repeat}
+.zn{position:absolute;top:50%;translate:0 -50%;width:52px;height:52px;border-radius:50%;border:1px solid #D4AF3780;background:#000a;color:#F1D97A;font-size:30px;line-height:1;cursor:pointer}
+.zn.prev{left:16px}.zn.next{right:16px}.zn.close{top:28px;right:16px;font-size:26px}
+.zn:hover{background:#000}
+#zoomImg{transition:opacity .25s}
+.zoom p{position:absolute;left:0;right:0;bottom:-6px;text-align:center;color:#ddd;font-size:14px;margin:0}
+@media(prefers-reduced-motion:reduce){.track figure,.track figure img{transition:none}.track figure:hover,.track figure:hover img{transform:none}}
+.track figcaption{z-index:1;position:absolute;left:12px;bottom:10px;font-size:13px;background:#000a;padding:4px 10px;border-radius:99px}
+@media(max-width:760px){.carou{padding-top:60px}.track figure{width:78vw!important}.cbtn{display:none}}
+.photo-offer{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:8px}
+@media(max-width:820px){.photo-offer{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* portfolio */
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:40px}
+.card{grid-column:span 2;position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/10;background:#000;cursor:pointer;border:0;padding:0;color:inherit;text-align:left;font:inherit}
+.card.big{grid-column:span 3}
+.card img,.card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s,opacity .4s}
+.card video{opacity:0}
+.card:hover video,.card:focus-visible video{opacity:1}
+.card:hover img{transform:scale(1.05)}
+.card .cap{position:absolute;inset:auto 0 0 0;padding:40px 16px 14px;background:linear-gradient(#0000,#000d)}
+.card .cap b{display:block;font:800 17px/1.2 Montserrat,sans-serif}
+.card .cap span{font-size:13px;color:#ccc}
+.card .play{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;background:#000a;display:grid;place-items:center;border:1px solid var(--or)}
+.card .play::before{content:"";border-left:13px solid var(--or2);border-top:8px solid #0000;border-bottom:8px solid #0000;margin-left:4px}
+.card:focus-visible{outline:2px solid var(--or2);outline-offset:3px}
+@media(max-width:820px){.card,.card.big{grid-column:span 6}}
+.lb{position:fixed;inset:0;z-index:50;background:#000e;display:none;place-items:center;padding:16px}
+.lb.on{display:grid}
+.lb video{width:min(1100px,100%);max-height:80vh;border-radius:12px;background:#000}
+.lb .t{margin-top:12px;text-align:center}
+.lb button{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:1px solid #666;background:#111;color:#fff;font-size:22px;cursor:pointer}
+
+/* contact */
+.contact{background:var(--bg2)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:center}
+.mail{display:inline-block;margin-top:22px;font:800 clamp(20px,3vw,34px) Montserrat,sans-serif;text-decoration:none;border-bottom:2px solid var(--or);padding-bottom:4px;overflow-wrap:anywhere}
+.zones{color:var(--mute);font-size:15px}
+.zones b{color:var(--ink)}
+@media(max-width:820px){.contact .wrap{grid-template-columns:1fr}}
+/* réseaux */
+.follow{margin:34px 0 10px;color:var(--mute);font-size:14px}
+.social{display:flex;gap:14px;align-items:center}
+.social a{display:block;border-radius:50%;transition:transform .25s,filter .25s}
+.social a:hover,.social a:focus-visible{transform:translateY(-3px);filter:brightness(1.15)}
+.social img{display:block}
+.social.small{gap:10px}
+/* pages cachées : mentions légales et confidentialité */
+dialog.legal{width:min(820px,94vw);max-height:88vh;padding:0;border:1px solid #D4AF3755;border-radius:18px;background:#0d0d0d;color:var(--ink)}
+dialog.legal::backdrop{background:#000c}
+dialog.legal .in{padding:clamp(22px,4vw,44px);overflow:auto;max-height:88vh}
+dialog.legal h2{font-size:clamp(26px,3.4vw,38px);margin:0 0 6px}
+dialog.legal h3{font-size:17px;margin:26px 0 6px;color:var(--or2)}
+dialog.legal p,dialog.legal li{color:#cfcac0;font-size:15px;margin:0 0 8px}
+dialog.legal ul{padding-left:20px;margin:0 0 8px}
+dialog.legal .x{position:sticky;top:0;float:right;width:44px;height:44px;border-radius:50%;border:1px solid #D4AF3780;background:#000;color:var(--or2);font-size:24px;cursor:pointer}
+dialog.legal .maj{font-size:13px;color:var(--mute)}
+footer a.open-legal{cursor:pointer}
+footer{padding:28px max(5vw,16px);font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;justify-content:space-between;border-top:1px solid var(--line)}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card img,.card video,.split .media img{transition:none}}
+</style>
+</head>
+<body>
+<div style="max-width:1100px;margin:0 auto;padding:18px 24px;color:#C9A24A;font:500 14px Poppins,sans-serif;border-bottom:1px solid #2a2a2a">Page de test interne Dual Vision Prod : les demandes envoyées ici arrivent dans la boîte Gmail DVP.</div>
+<section class="band devis" id="devis">
+  <div class="wrap">
+    <p class="serif" style="color:var(--or2);font-size:20px;margin:0 0 10px">Demande de devis</p>
+    <h2>Votre projet, <span class="or">en quelques clics.</span></h2>
+    <p class="lead" style="margin-top:14px;max-width:60ch">Pas besoin de connaître la vidéo : dites-nous ce que vous voulez montrer, où et quand. Nous nous occupons du reste, durée de tournage et matériel compris. Deux minutes suffisent, et seules vos coordonnées sont obligatoires.</p>
+    <button class="btn full dtoggle" id="dtoggle" type="button" aria-expanded="false" aria-controls="dform">Ouvrir le formulaire de devis</button>
+    <form class="dform closed" id="dform" novalidate>
+      <fieldset><legend><b>1</b> Vous</legend>
+        <div class="q" style="margin-top:4px"><p class="ql">Vous êtes *</p><div class="chips"><label><input type="radio" name="statut" value="Professionnel"><span>Professionnel</span></label><label><input type="radio" name="statut" value="Particulier"><span>Particulier</span></label></div></div>
+        <div class="grid"><label class="f"><span>Prénom et nom *</span><input type="text" name="nom" required placeholder=""></label><label class="f if-pro"><span>Nom de l'entreprise</span><input type="text" name="societe" placeholder=""></label><label class="f"><span>Ville</span><input type="text" name="ville" placeholder=""></label><label class="f"><span>E-mail *</span><input type="email" name="email" required placeholder="nom@exemple.fr" autocomplete="email" pattern="[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}"></label><input type="text" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><label class="f"><span>Téléphone (recommandé)</span><input type="tel" name="tel" placeholder=""></label></div>
+        <div class="q if-pro"><p class="ql">Votre activité</p><div class="chips"><label><input type="radio" name="type" value="Une entreprise"><span>Une entreprise</span></label><label><input type="radio" name="type" value="Un commerce ou un artisan"><span>Un commerce ou un artisan</span></label><label><input type="radio" name="type" value="Une association ou une collectivité"><span>Une association ou une collectivité</span></label><label><input type="radio" name="type" value="Un acteur culturel"><span>Un acteur culturel</span></label></div></div>
+      </fieldset>
+      <fieldset><legend><b>2</b> Votre projet</legend>
+        <label class="f wide"><span>Votre projet en quelques mots</span><textarea name="projet" rows="3" placeholder="Ce que vous imaginez, avec vos mots. Pas besoin de termes techniques."></textarea></label>
+        <div class="q"><p class="ql">Vous voulez</p><div class="chips"><label><input type="radio" name="prestation" value="Une vidéo"><span>Une vidéo</span></label><label><input type="radio" name="prestation" value="Des photos"><span>Des photos</span></label><label><input type="radio" name="prestation" value="Les deux"><span>Les deux</span></label></div></div>
+        <div class="q"><p class="ql">À quoi ça va servir</p><div class="chips"><label><input type="checkbox" name="but" value="Faire connaître mon activité"><span>Faire connaître mon activité</span></label><label><input type="checkbox" name="but" value="Présenter un produit ou un service"><span>Présenter un produit ou un service</span></label><label><input type="checkbox" name="but" value="Montrer un événement"><span>Montrer un événement</span></label><label><input type="checkbox" name="but" value="Recruter"><span>Recruter</span></label><label><input type="checkbox" name="but" value="Autre chose"><span>Autre chose</span></label></div></div>
+        <div class="q"><p class="ql">Où vous allez la montrer</p><div class="chips"><label><input type="checkbox" name="diffusion" value="Mon site internet"><span>Mon site internet</span></label><label><input type="checkbox" name="diffusion" value="Facebook"><span>Facebook</span></label><label><input type="checkbox" name="diffusion" value="Instagram"><span>Instagram</span></label><label><input type="checkbox" name="diffusion" value="TikTok"><span>TikTok</span></label><label><input type="checkbox" name="diffusion" value="LinkedIn"><span>LinkedIn</span></label><label><input type="checkbox" name="diffusion" value="Un écran en boutique ou sur un salon"><span>Un écran en boutique ou sur un salon</span></label><label><input type="checkbox" name="diffusion" value="Je ne sais pas"><span>Je ne sais pas</span></label></div></div>
+        <div class="q"><p class="ql">Ce qu'on filme ou photographie</p><div class="chips"><label><input type="checkbox" name="montrer" value="Mon lieu"><span>Mon lieu</span></label><label><input type="checkbox" name="montrer" value="Mes produits ou mes plats"><span>Mes produits ou mes plats</span></label><label><input type="checkbox" name="montrer" value="Mon équipe"><span>Mon équipe</span></label><label><input type="checkbox" name="montrer" value="Mes clients"><span>Mes clients</span></label><label><input type="checkbox" name="montrer" value="Un événement"><span>Un événement</span></label><label><input type="checkbox" name="montrer" value="Autre chose"><span>Autre chose</span></label></div></div>
+        <div class="q if-video"><p class="ql">Quelqu'un parle face à la caméra</p><div class="chips"><label><input type="radio" name="parole" value="Oui"><span>Oui</span></label><label><input type="radio" name="parole" value="Non"><span>Non</span></label><label><input type="radio" name="parole" value="Je ne sais pas"><span>Je ne sais pas</span></label></div></div>
+        <div class="q if-video"><p class="ql">Vous imaginez</p><div class="chips"><label><input type="radio" name="nb_videos" value="Une seule vidéo"><span>Une seule vidéo</span></label><label><input type="radio" name="nb_videos" value="Une vidéo et quelques petites pour les réseaux"><span>Une vidéo et quelques petites pour les réseaux</span></label><label><input type="radio" name="nb_videos" value="Conseillez-moi"><span>Conseillez-moi</span></label></div></div>
+        <div class="q if-photo"><p class="ql">Combien de photos</p><div class="chips"><label><input type="radio" name="nb_photos" value="Quelques-unes (moins de 10)"><span>Quelques-unes (moins de 10)</span></label><label><input type="radio" name="nb_photos" value="Une série (10 à 30)"><span>Une série (10 à 30)</span></label><label><input type="radio" name="nb_photos" value="Je ne sais pas"><span>Je ne sais pas</span></label></div></div>
+      </fieldset>
+      <fieldset><legend><b>3</b> Où et quand</legend>
+        <div class="grid"><label class="f"><span>Ville du tournage</span><input type="text" name="lieux" placeholder="Ex. : Albi"></label><label class="f"><span>Date ou période souhaitée</span><input type="text" name="dates" placeholder="Ex. : en mars, plutôt en semaine"></label><label class="f"><span>Date limite éventuelle</span><input type="text" name="livraison" placeholder="Ex. : avant la réouverture du 1er avril"></label></div>
+        <div class="q"><p class="ql">Combien de lieux</p><div class="chips"><label><input type="radio" name="nb_lieux" value="Un seul"><span>Un seul</span></label><label><input type="radio" name="nb_lieux" value="Plusieurs"><span>Plusieurs</span></label><label><input type="radio" name="nb_lieux" value="Je ne sais pas"><span>Je ne sais pas</span></label></div></div>
+      </fieldset>
+      <fieldset><legend><b>4</b> Pour finir</legend>
+        <div class="q"><p class="ql">Vous avez un logo et des couleurs à reprendre</p><div class="chips"><label><input type="radio" name="logo" value="Oui"><span>Oui</span></label><label><input type="radio" name="logo" value="Non"><span>Non</span></label></div></div>
+        <div class="q"><p class="ql">Budget envisagé</p><div class="chips"><label><input type="radio" name="budget" value="Moins de 800 €"><span>Moins de 800 €</span></label><label><input type="radio" name="budget" value="800 à 1 500 €"><span>800 à 1 500 €</span></label><label><input type="radio" name="budget" value="1 500 à 3 000 €"><span>1 500 à 3 000 €</span></label><label><input type="radio" name="budget" value="Plus de 3 000 €"><span>Plus de 3 000 €</span></label><label><input type="radio" name="budget" value="Je ne sais pas"><span>Je ne sais pas</span></label></div></div>
+        <div class="grid"><label class="f"><span>Une vidéo que vous aimez (lien, facultatif)</span><input type="text" name="exemple" placeholder="https://…"></label></div>
+        <label class="f wide"><span>Autre chose à nous dire (facultatif)</span><textarea name="notes" rows="2" placeholder=""></textarea></label>
+        <label class="ok"><input type="checkbox" name="rgpd" required><span>J'accepte que Dual Vision Prod utilise ces informations pour me répondre et établir un devis (voir la politique de confidentialité de Dual Vision Prod). *</span></label>
+      </fieldset>
+      <div class="send"><button class="btn full" type="submit">Envoyer ma demande</button><p class="msg" id="dmsg" role="status"></p></div>
+    </form>
+  </div>
+</section>
+<script>
+// formulaire de devis : affiche les parties vidéo ou photo selon le choix, puis confirme l'envoi
+(()=>{const f=document.getElementById('dform');if(!f)return;
+  const sync=()=>{const v=(f.querySelector('[name=prestation]:checked')||{}).value||'';
+    f.querySelectorAll('.if-video').forEach(e=>e.classList.toggle('hide',v==='Des photos'));
+    f.querySelectorAll('.if-photo').forEach(e=>e.classList.toggle('hide',v==='Une vidéo'));
+    const st=(f.querySelector('[name=statut]:checked')||{}).value;f.querySelectorAll('.if-pro').forEach(e=>e.classList.toggle('hide',st==='Particulier'))};
+  f.addEventListener('change',sync);
+  // replié par défaut ; ce qui est saisi reste en place quand on le referme (et pendant la visite)
+  const t=document.getElementById('dtoggle'),K='dvp-devis';
+  const open=o=>{f.classList.toggle('closed',!o);t.setAttribute('aria-expanded',o);t.textContent=o?'Replier le formulaire (vos réponses sont gardées)':'Ouvrir le formulaire de devis'};
+  t.addEventListener('click',()=>open(f.classList.contains('closed')));
+  document.querySelectorAll('a[href="#devis"]').forEach(a=>a.addEventListener('click',()=>open(true)));
+  try{const d=JSON.parse(sessionStorage.getItem(K)||'{}');[...f.elements].forEach(e=>{if(!e.name||!(e.name in d))return;const v=d[e.name];
+    if(e.type==='checkbox'||e.type==='radio')e.checked=Array.isArray(v)?v.includes(e.value):v===e.value;else e.value=v})}catch(_){}
+  const save=()=>{const d={};[...f.elements].forEach(e=>{if(!e.name)return;if(e.type==='checkbox'){if(e.name==='rgpd')return;if(e.checked)(d[e.name]=d[e.name]||[]).push(e.value)}else if(e.type==='radio'){if(e.checked)d[e.name]=e.value}else if(e.value)d[e.name]=e.value});
+    try{sessionStorage.setItem(K,JSON.stringify(d))}catch(_){}};
+  f.addEventListener('input',save);f.addEventListener('change',save);sync();
+  f.addEventListener('submit',e=>{e.preventDefault();const m=document.getElementById('dmsg');
+    const okMail=/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(f.email.value.trim());
+    const st=(f.querySelector('[name=statut]:checked')||{}).value,part=st==='Particulier';
+    if(!f.nom.value.trim()){m.textContent='Indiquez votre nom.';f.nom.focus();return}
+    if(!st){m.textContent='Indiquez si vous êtes un professionnel ou un particulier.';return}
+    if(!okMail){m.textContent='Cette adresse e-mail n\'est pas valide (pas d\'accent ni d\'espace, exemple : nom@exemple.fr).';f.email.focus();return}
+    if(!f.rgpd.checked){m.textContent='Cochez la case d\'accord pour que nous puissions vous répondre.';return}
+    const fin=()=>{f.reset();try{sessionStorage.removeItem(K)}catch(_){};sync()};
+    const surSite=/^https?:$/.test(location.protocol)&&!/claude|localhost|127\.0\.0\.1/.test(location.hostname);
+    if(surSite){ // vrai site : envoi direct par devis.php, sans ouvrir la messagerie du client
+      m.textContent='Envoi en cours…';f.querySelector('button[type=submit]').disabled=true;
+      const test=/github\.io$/.test(location.hostname),fd=new FormData(f);
+      if(test){ // page de test : envoi direct par FormSubmit (en attendant devis.php sur le vrai site)
+        if(fd.get('site_web')){fin();m.textContent='Merci !';return}
+        fd.delete('site_web');fd.delete('rgpd');fd.append('_subject','Demande de devis (test) – '+f.nom.value.trim()+(f.societe.value.trim()?' ('+f.societe.value.trim()+')':''));fd.append('_template','table');fd.append('_captcha','false')}
+      fetch(test?'https://formsubmit.co/ajax/dualvisionprod@gmail.com':'devis.php',{method:'POST',headers:{Accept:'application/json'},body:fd}).then(r=>r.json()).then(j=>{if(!(j.ok||String(j.success)==='true'))throw 0;fin();m.textContent='Merci ! Votre demande nous est bien parvenue. Nous revenons vers vous très vite.'})
+        .catch(()=>{m.textContent='L\'envoi a échoué. Écrivez-nous à dualvisionprod@gmail.com.'}).finally(()=>f.querySelector('button[type=submit]').disabled=false);
+      return}
+    // maquette : la messagerie du visiteur s'ouvre avec la demande prête : la messagerie du visiteur s'ouvre avec la demande prête, adressée à la Gmail DVP
+    const L={};[...f.elements].forEach(e=>{if(!e.name||e.name==='rgpd'||e.name==='site_web')return;const lab=(e.closest('.q')?.querySelector('.ql')?.textContent)||(e.closest('label.f')?.querySelector('span')?.textContent||e.name).replace(' *','');
+      if((e.type==='checkbox'||e.type==='radio')&&!e.checked)return;if(!e.value.trim())return;(L[lab]=L[lab]||[]).push(e.value.trim())});
+    const body=Object.entries(L).map(([k,v])=>k+' : '+v.join(', ')).join('\n');
+    location.href='mailto:dualvisionprod@gmail.com?subject='+encodeURIComponent('Demande de devis – '+f.nom.value.trim()+(f.societe.value.trim()?' ('+f.societe.value.trim()+')':''))+'&body='+encodeURIComponent(body);
+    fin();
+    m.textContent='Merci ! Votre messagerie s\'ouvre avec votre demande prête : il vous reste à l\'envoyer. Nous revenons vers vous très vite.'})})();
+
+</script>
+</body>
+</html>
